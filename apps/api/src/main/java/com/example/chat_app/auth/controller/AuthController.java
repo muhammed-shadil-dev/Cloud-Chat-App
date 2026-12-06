@@ -1,5 +1,7 @@
 package com.example.chat_app.auth.controller;
 
+import com.example.chat_app.auth.dto.LoginRequest;
+import com.example.chat_app.auth.dto.LoginResponse;
 import com.example.chat_app.auth.dto.RegisterResponse;
 import jakarta.validation.Valid;
 import com.example.chat_app.auth.dto.RegisterRequest;
@@ -24,6 +26,12 @@ public class AuthController {
 
         return authService.register(request);
 
+
+    }
+    @PostMapping("/login")
+    public LoginResponse login(@Valid @RequestBody LoginRequest request) {
+
+         return authService.login(request);
 
     }
 
